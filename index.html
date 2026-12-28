@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>琴声宝典</title>
+<meta name="claude:search" content="中文钢琴跟练工具，不用五线谱。十三首歌、圣诗和古典小品，按右手旋律、左手、双手简易、双手完整分步学，带简谱、指法、音符下落、慢速循环和麦克风或电子琴跟弹。深红绒布配黑白琴键。Piano tutor with numbered notation, falling notes and wait mode.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="琴声宝典"><meta name="theme-color" content="#17110f">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#1d1412,#f7eeea);--soft:light-dark(#6b5a56,#b9a6a0);--line:light-dark(#dccfcb,#4a3a36);--felt:light-dark(#a3182c,#7d1424);--r:light-dark(#c01f38,#ff8794);--l:light-dark(#1b57b8,#8bb6ff);--sel:light-dark(#fbe9e6,#3b2422);--wk:light-dark(#ffd9c9,#6a3020);--lac:#17110f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.1;font-weight:800}h2{font-size:26px;line-height:1.2;font-weight:800}h3{font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;text-decoration:none;color:inherit;font-weight:600;display:inline-block}
+.go,button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+select,input[type=text],textarea{min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;font-size:16px}
+nav{display:flex;gap:4px;padding:8px max(4vw,16px);background:var(--lac);color:#f7eeea;overflow-x:auto}
+nav a{flex:none;padding:9px 14px;color:inherit;text-decoration:none;font-weight:700;border-radius:6px}nav a[aria-current]{background:#f7eeea;color:var(--lac)}
+.w{max-width:1240px;margin:auto;padding:28px max(4vw,16px)}
+.hero{background:var(--felt);color:#fff}.hero .w{padding-block:clamp(28px,5vw,56px)}.hero p{margin:12px 0 20px;max-width:36em}.hero .go{background:#fff;color:#1d1412;border-color:#fff}
+canvas{display:block;width:100%;touch-action:none}#hk{height:clamp(150px,24vw,230px);background:var(--lac)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding:26px 0;border-top:2px solid var(--ink)}
+.stage>div>p,.soft{color:var(--soft)}
+.item{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 4px;color:inherit;text-decoration:none}
+.item:hover{background:var(--sel)}.item b{flex:1;font-size:18px}.item small{color:var(--soft);font-size:14px;display:block;font-weight:400}
+.pips{display:flex;gap:4px}.pips i{width:12px;height:24px;border-radius:0 0 3px 3px;border:1.5px solid var(--soft)}.pips i.ok{background:var(--felt);border-color:var(--felt)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}.tabs button{flex:none}.tip{margin:10px 0 6px;max-width:56em}
+#score svg{display:block;width:100%}
+#score text{font-family:system-ui,"PingFang SC",sans-serif;text-anchor:middle}.d{font-size:20px;font-weight:700}.f{font-size:13px;font-weight:600}.sm{font-size:13px;fill:var(--soft)}.cn{font-size:15px;font-weight:700;fill:var(--ink)}
+.bar{fill:transparent;cursor:pointer}.bar.sel{fill:var(--sel)}.bar.weak{fill:var(--wk)}.hl{fill:none}.on .hl{fill:var(--sel);stroke:var(--ink);stroke-width:1.5}
+.mem [data-e]:not(.on) .d,.mem [data-e]:not(.on) .f{opacity:0}.mem [data-e]:not(.on) .q{opacity:1}.q{opacity:0;fill:var(--soft)}
+.dock{position:sticky;bottom:0;background:var(--lac);color:#f7eeea;z-index:3}.dock .in{max-width:1240px;margin:auto;padding:8px max(4vw,16px) 10px}#cv{height:clamp(180px,30vh,280px)}
+.dock .go,.dock [aria-pressed=true]{background:#f7eeea;color:var(--lac);border-color:#f7eeea}.dock label{display:flex;gap:8px;align-items:center;font-weight:600}.dock input[type=range]{width:120px;accent-color:#ff8794}.dock select{background:var(--lac);border-color:#f7eeea}.more{margin-top:8px}
+#msg{min-height:26px;font-weight:700;margin-bottom:4px}
+#upd{background:var(--sel);padding:10px max(4vw,16px)}ol{padding-left:1.4em;margin:8px 0}
+.rep{background:var(--sel);padding:20px;border-radius:6px;margin:14px 0}.rep .row{margin-top:12px}
+textarea{width:100%;min-height:180px;font:18px/1.7 ui-monospace,Menlo,monospace}.form{display:grid;gap:12px;max-width:860px;margin-top:14px}.form label{display:grid;gap:4px;font-weight:600}
+.heard{font-size:clamp(48px,10vw,90px);font-weight:800;line-height:1.1}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.more{flex-wrap:nowrap;overflow-x:auto}.more>*{flex:none}.dock button{padding:8px 12px}.dock .row{gap:8px}#cv{height:clamp(150px,25vh,220px)}}
+@media(min-width:1000px){.dock .in{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.dock #msg{width:100%;margin:0}.dock .more{margin:0}.dock button{padding:8px 11px}.dock input[type=range]{width:84px}}
+@media(max-height:520px){#cv{height:44vh}.dock .in{display:flex;gap:4px 10px;align-items:center;padding-block:4px;overflow-x:auto}.dock .in>*{flex:none;margin:0}.dock #msg{order:3;width:auto}.dock .row{flex-wrap:nowrap}}
+</style></head><body>
+<nav aria-label="主导航"><a href="#home">今天练</a><a href="#path">全部曲目</a><a href="#link">接上我的琴</a><a href="#import">写入我的谱</a><a href="#app">安装与更新</a></nav>
+<div id="upd" role="status" hidden><div class="row"><b>有新版本</b><button class="go" id="doupd">现在更新</button><button id="later">练完再说</button></div></div>
+<main id="main"></main>
+<script src="songs.js"></script><script src="audio.js"></script><script src="version.js"></script><script src="app.js"></script>
+</body></html>
